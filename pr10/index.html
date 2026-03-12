@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Picker UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="wrapper">
+        <div class="variants-badge">
+            <span>Variants</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="8" height="8" rx="2" fill="#8B5CF6"/>
+                <rect x="14" y="2" width="8" height="8" rx="2" fill="#8B5CF6"/>
+                <rect x="2" y="14" width="8" height="8" rx="2" fill="#8B5CF6"/>
+                <rect x="14" y="14" width="8" height="8" rx="2" fill="#8B5CF6"/>
+            </svg>
+        </div>
+
+        <section class="calendar-section">
+            <div class="calendar-card">
+                <header class="calendar-header">
+                    <button class="nav-btn">
+                        <svg width="10" height="16" viewBox="0 0 8 14" fill="none"><path d="M7 13L1 7L7 1" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="month-year">
+                        <div class="selector">April <span class="caret"></span></div>
+                        <div class="selector">2021 <span class="caret"></span></div>
+                    </div>
+                    <button class="nav-btn">
+                        <svg width="10" height="16" viewBox="0 0 8 14" fill="none"><path d="M1 13L7 7L1 1" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </header>
+
+                <div class="calendar-grid">
+                    <div class="weekday">Mo</div><div class="weekday">Tu</div><div class="weekday">We</div>
+                    <div class="weekday">Th</div><div class="weekday">Fr</div><div class="weekday">Sa</div><div class="weekday">Su</div>
+                    
+                    <div class="day inactive">29</div><div class="day inactive">30</div><div class="day inactive">31</div>
+                    <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div>
+                    
+                    <div class="day active">5</div><div class="day">6</div><div class="day highlight">7</div>
+                    <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div>
+                    
+                    <div class="day">12</div><div class="day">13</div><div class="day">14</div>
+                    <div class="day">15</div><div class="day active">0</div><div class="day">17</div><div class="day">18</div>
+                    
+                    <div class="day">19</div><div class="day">20</div><div class="day">21</div>
+                    <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div>
+                    
+                    <div class="day">26</div><div class="day">27</div><div class="day">28</div>
+                    <div class="day">29</div><div class="day">30</div><div class="day inactive">1</div><div class="day inactive">2</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-section">
+            <span class="version">0.3</span>
+            <h1 class="main-title">Date<br>Picker</h1>
+        </section>
+
+        <button class="expand-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
+    </main>
+
+</body>
+</html>

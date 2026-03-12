@@ -1,0 +1,243 @@
+/* Базові налаштування */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(105deg, #e4e5e8 0%, #dcdff4 30%, #9B5DE5 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Прибираємо скрол для ефекту повноекранного макету */
+}
+
+/* Головний контейнер */
+.wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px;
+    position: relative;
+    height: 100vh;
+}
+
+
+.variants-badge {
+    position: absolute;
+    bottom: 70%;     /* Опускаємо вниз, ближче до центру/тексту */
+    right: 120px;    /* Зсуваємо ближче до надпису Date Picker */
+    background: white;
+    padding: 15px 35px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: rotate(-40deg); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+    z-index: 10;   
+}
+
+.variants-badge span {
+    color: #8B5CF6;
+    font-weight: 800;
+    font-size: 24px;
+}
+
+/* Картка календаря */
+.calendar-card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    width: 360px;
+}
+
+/* Шапка календаря */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.nav-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #F4F5F7;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.nav-btn:hover {
+    background: #E2E8F0;
+}
+
+.month-year {
+    display: flex;
+    gap: 10px;
+}
+
+.selector {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1A1A1A;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.caret {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #0055FF;
+    margin-top: 4px;
+}
+
+/* Сітка календаря */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.weekday {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1A1A1A;
+    margin-bottom: 12px;
+}
+
+.day {
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1A1A1A;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.day:hover:not(.active) {
+    background: #F4F5F7;
+}
+
+.day.inactive {
+    color: #D1D1D1;
+}
+
+.day.active {
+    background: #0055FF;
+    color: #FFFFFF;
+}
+
+.day.highlight {
+    background: #D6E4FF;
+    color: #0055FF;
+}
+
+/* Секція з текстом (справа) */
+.text-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.version {
+    color: #8B5CF6;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 10px;
+    margin-left: 5px;
+}
+
+.main-title {
+    font-size: 96px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #0A0A0A;
+    letter-spacing: -2px;
+}
+
+/* Кнопка розширення (Внизу справа) */
+.expand-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    background: #222;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* =========================================
+   Адаптивність (Media Queries)
+   ========================================= */
+
+/* Планшет (до 768px) */
+@media (max-width: 768px) {
+    .wrapper {
+        flex-direction: column;
+        gap: 40px;
+        padding: 20px;
+        height: auto;
+        overflow-y: auto;
+    }
+
+    body {
+        overflow: auto;
+    }
+
+    .main-title {
+        font-size: 64px;
+        text-align: center;
+    }
+
+    .text-section {
+        align-items: center;
+    }
+
+    .variants-badge {
+        display: none; /* Ховаємо декорацію на менших екранах */
+    }
+}
+
+/* Мобільний (до 480px) */
+@media (max-width: 480px) {
+    .calendar-card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .main-title {
+        font-size: 48px;
+    }
+
+    .day {
+        height: 35px;
+        font-size: 13px;
+    }
+}
